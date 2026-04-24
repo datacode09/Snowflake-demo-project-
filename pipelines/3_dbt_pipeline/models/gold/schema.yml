@@ -1,0 +1,27 @@
+version: 2
+
+models:
+  - name: gold_user_post_metrics
+    description: "Per-user post aggregate statistics — rebuilt on every run"
+    columns:
+      - name: user_id
+        tests: [not_null, unique]
+      - name: total_posts
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 0
+      - name: avg_title_word_count
+        tests: [not_null]
+      - name: avg_body_word_count
+        tests: [not_null]
+
+  - name: gold_daily_summary
+    description: "Daily pipeline run summary — one row per calendar day"
+    columns:
+      - name: summary_date
+        tests: [not_null, unique]
+      - name: total_posts
+        tests: [not_null]
+      - name: total_users
+        tests: [not_null]

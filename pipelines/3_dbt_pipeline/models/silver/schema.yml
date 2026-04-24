@@ -1,0 +1,35 @@
+version: 2
+
+models:
+  - name: silver_posts
+    description: "Typed, cleaned posts. One row per post_id, merged on each run."
+    columns:
+      - name: post_id
+        tests: [not_null, unique]
+      - name: user_id
+        tests: [not_null]
+      - name: title
+        tests: [not_null]
+      - name: title_word_count
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 50
+      - name: body_word_count
+        tests:
+          - dbt_expectations.expect_column_values_to_be_between:
+              min_value: 1
+              max_value: 200
+
+  - name: silver_users
+    description: "Typed, cleaned users. One row per user_id, merged on each run."
+    columns:
+      - name: user_id
+        tests: [not_null, unique]
+      - name: username
+        tests: [not_null]
+      - name: email
+        tests:
+          - not_null
+          - dbt_expectations.expect_column_values_to_match_regex:
+              regex: "^[^@]+@[^@]+\\.[^@]+$"

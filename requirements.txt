@@ -1,0 +1,25 @@
+# Snowflake
+snowflake-connector-python[pandas]>=3.5.0
+snowflake-sqlalchemy>=1.5.0
+snowflake-snowpark-python>=1.10.0
+
+# Data
+pandas>=2.0.0
+requests>=2.31.0
+
+# Environment
+python-dotenv>=1.0.0
+
+# Airflow (core + providers)
+apache-airflow>=2.8.0
+apache-airflow-providers-snowflake>=5.1.0
+
+# Notebooks
+papermill>=2.4.0
+nbformat>=5.9.0
+jupyter>=1.0.0
+ipykernel>=6.25.0
+
+# dbt
+dbt-core>=1.7.0
+dbt-snowflake>=1.7.0

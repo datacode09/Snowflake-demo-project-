@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: bronze_posts
+    description: "Incremental bronze view of raw posts — no transformations applied"
+    columns:
+      - name: raw_id
+        tests: [not_null, unique]
+      - name: raw_data
+        tests: [not_null]
+      - name: batch_id
+        tests: [not_null]
+      - name: ingested_at
+        tests: [not_null]
+
+  - name: bronze_users
+    description: "Incremental bronze view of raw users — no transformations applied"
+    columns:
+      - name: raw_id
+        tests: [not_null, unique]
+      - name: raw_data
+        tests: [not_null]
+      - name: batch_id
+        tests: [not_null]

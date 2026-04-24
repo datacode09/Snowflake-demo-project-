@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+.venv/
+venv/
+env/
+.env
+*.env
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# dbt
+pipelines/3_dbt_pipeline/target/
+pipelines/3_dbt_pipeline/dbt_packages/
+pipelines/3_dbt_pipeline/logs/
+pipelines/3_dbt_pipeline/.user.yml
+
+# Snowflake / credentials
+profiles.yml
+*.pem
+*.p8
+snowflake_credentials.json
+
+# Airflow
+airflow.cfg
+airflow.db
+airflow-webserver.pid
+logs/
+standalone_admin_password.txt
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo

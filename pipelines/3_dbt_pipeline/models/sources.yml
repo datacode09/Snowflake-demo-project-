@@ -1,0 +1,32 @@
+version: 2
+
+sources:
+  - name: bronze_raw
+    description: "Raw API data landed in the Bronze layer by the ingestion process"
+    database: MEDALLION_DEMO
+    schema: BRONZE
+    tables:
+      - name: RAW_POSTS
+        description: "Raw posts from JSONPlaceholder API — VARIANT column, append-only"
+        columns:
+          - name: raw_id
+            description: "Surrogate key (autoincrement)"
+            tests: [not_null, unique]
+          - name: raw_data
+            description: "Full JSON payload as VARIANT"
+            tests: [not_null]
+          - name: batch_id
+            description: "Pipeline run identifier"
+            tests: [not_null]
+          - name: ingested_at
+            tests: [not_null]
+
+      - name: RAW_USERS
+        description: "Raw users from JSONPlaceholder API — VARIANT column, append-only"
+        columns:
+          - name: raw_id
+            tests: [not_null, unique]
+          - name: raw_data
+            tests: [not_null]
+          - name: batch_id
+            tests: [not_null]
